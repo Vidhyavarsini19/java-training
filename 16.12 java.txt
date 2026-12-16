@@ -1,0 +1,413 @@
+import java.util.*;
+object instantiation
+
+class Emp{
+    
+}
+class Main {
+    public static void main(String[] args) {
+
+        Emp e=new Emp();//e-reference variable
+        System.out.println(e);
+        Emp e1=new Emp();
+        System.out.println(e1);
+    }
+}  
+
+
+output
+Emp@2a139a55
+Emp@15db9742
+--------------------------------------------------------------
+heap and stack memory
+import java.util.*;
+class Emp{
+    int empno=1001;
+    String ename="vidhya";
+}
+class Main {
+    public static void main(String[] args) {
+        Emp e=new Emp();
+            System.out.println(e);
+            System.out.println(e.empno);
+            System.out.println(e.ename);
+            System.out.println(e);
+        System.out.println(new Emp().empno);
+        System.out.println(new Emp().ename);
+        System.out.println(new Emp());
+        System.out.println(new Emp());
+    }
+}
+
+output
+Emp@2a139a55
+1001
+vidhya
+Emp@2a139a55
+1001
+vidhya
+Emp@15db9742
+Emp@6d06d69c
+-------------------------------------------------------------------------------
+constructor
+
+import java.util.*;
+class Emp{
+    int empno=1001;
+    String ename="v";
+    public Emp(){//default constructor
+        System.out.println(empno);
+          System.out.println(ename);
+    }
+    public Emp(int empno,String ename){
+        //parameterized  constructor
+        this.empno=empno;
+        this.ename=ename;
+}void display(){//default method
+        System.out.println(empno);
+        System.out.println(ename);
+}
+}
+class Main {
+    public static void main(String[] args) {
+        Emp e=new Emp();
+        e=new Emp(1002,"abc");
+        e.display();
+    }
+}
+
+output
+1001 //from default constructor
+v
+1002
+abc
+--------------------------------------------------------------
+static (modifier)
+import java.util.*;
+class Main {
+    static int i =100;
+    static void  meth(){//user static method
+        System.out.println("i is :"+i);
+    }
+    static
+    {
+        System.out.println("static block");
+    }
+    public static void main(String[] args) {//predeifined static method
+        meth();
+    }
+}
+
+
+output:
+static block
+i is :100
+
+
+default value using static
+import java.util.*;
+class Main {
+    static int i;
+    static float a;
+    static char b;
+    static String s;
+ public static void main(String[] args) {
+        System.out.println("default:"+ i);
+      System.out.println("default:"+ a);
+      System.out.println("default:"+ b);
+     System.out.println("default:"+ s);
+    }
+}
+
+output
+default:0
+default:0.0
+default:
+default:null
+----------------------------------------------------------------------------------
+import java.util.*;
+class Emp
+{
+  public Emp(){
+    this(1001,"ABC");
+    System.out.println("from default");
+  }
+  public Emp(int eno,String ename){
+    this(200000);
+    System.out.println("empno:"+eno);
+     System.out.println("emp name:"+ename);
+  }
+  public Emp(int sal){
+   System.out.println("Salary : "+sal);
+  }
+  public static void main(String[] args){
+    Emp e= new Emp(); 
+  }
+}
+  
+
+output
+Salary : 200000
+empno:1001
+emp name:ABC
+from default
+
+-----------------------------------------------------------------------------------
+
+import java.util.*;
+
+class ATM
+{
+static int p;
+public ATM()
+{ 
+System.out.print("Welcome Ur Name .... "); 
+}
+public ATM(int p)
+{ 
+ this.p=p; 
+}
+public ATM(int Amt,char T)
+{
+if(T=='W')
+{
+    if(Amt > this.p)
+    {
+        System.out.println("Insufficient Balance!");
+    }
+    else
+    {
+        p=p-Amt;
+        System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+    }
+}
+else if(T=='D')
+{
+  p=p+Amt;
+System.out.println("You have Deposited: " + Amt + " Rs/-");
+}
+}
+public ATM(char T)
+{
+System.out.println("Balance Amount is : " + this.p);
+}
+}
+
+class AtmConstructor
+{
+static ATM d;
+static int n,P=0;
+
+static void options()
+{
+System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+Scanner sc=new Scanner(System.in);
+n=sc.nextInt();
+
+if(n==1)
+{
+System.out.print("\nEnter Amount to Deposit  :  ");
+P=sc.nextInt();
+d=new ATM(P,'D');
+options();
+}
+else if(n==2)
+{
+System.out.print("\nEnter Amount to Withdraw : ");
+P=sc.nextInt();
+d=new ATM(P,'W');
+options();
+}
+
+else if(n==3)
+{
+d=new ATM('B');
+options();
+}
+
+else if(n==4)
+{
+System.exit(0);
+}
+}
+
+public static void main(String args[])
+{
+ATM d;
+Scanner sc=new Scanner(System.in);
+
+d=new ATM();
+
+System.out.print("\nEnter Principle Amount  : ");
+P=sc.nextInt();
+d=new ATM(P);
+
+options();
+}
+}
+
+output
+
+import java.util.*;
+
+class ATM
+{
+static int p;
+public ATM()
+{ 
+System.out.print("Welcome Ur Name .... "); 
+}
+public ATM(int p)
+…}
+25.1s
+Welcome Ur Name .... 
+Enter Principle Amount  : 10000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  1000
+You have Deposited: 1000 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+2
+
+Enter Amount to Withdraw : 20000
+Insufficient Balance!
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 11000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+4
+
+
+-----------------------------------------------------------------------------------------
+copy constructor
+
+import java.util.*;
+
+class Emp
+{
+String ename;
+int sal;
+public Emp(String ename,int sal){//two parameter constructor
+    this.ename=ename;
+    this.sal=sal;
+}
+public Emp(Emp obj)//const parameter
+{
+    ename="Mr."+obj.ename;
+    sal=obj.sal+5000;
+}
+void showData()
+{
+    System.out.println("Emp Name:"+ename);
+    System.out.println("salary:"+ sal);
+}
+}
+public class Main{
+    public static void main(String[] args){
+        Emp e1 = new Emp("ABC",150000);
+        e1.showData();
+
+        Emp e2 = new Emp(e1);
+        e2.showData();
+    }
+}
+
+
+
+import java.util.*;
+
+class Emp
+{
+String ename;
+int sal;
+public Emp(String ename,int sal){//two parameter constructor
+    this.ename=ename;
+    this.sal=sal;
+}
+
+output
+Emp Name:ABC
+salary:150000
+Emp Name:Mr.ABC
+salary:155000
+
+//leet range of sums 304
+class NumMatrix {
+     int res[][];
+    public NumMatrix(int[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        res=new int[rows+1][cols+1];
+        for(int i=1;i<=rows;i++)
+        {
+            for(int j=1;j<=cols;j++)
+            {
+                res[i][j]=matrix[i-1][j-1]+res[i-1][j] + res[i][j-1] - res[i-1][j-1];
+            }
+        }
+    }    
+    public int sumRegion(int row1, int col1, int row2, int col2) {
+        return res[row2+1][col2+1]-res[row1][col2+1]-res[row2+1][col1]+res[row1][col1];
+    }
+}
+class Main
+{
+public static void main(String args[])
+{
+int[][] matrix={{3, 0, 1, 4, 2},{5, 6, 3, 2, 1},{1, 2, 0, 1, 5},{4, 1, 0, 1, 7}, {1, 0, 3, 0, 5}};
+NumMatrix nm=new NumMatrix(matrix);
+int ans=nm.sumRegion(2, 1, 4, 3);
+System.out.println(ans);
+}
+}
+
+
+//leet code 1472
+
+class BrowserHistory {
+ArrayList<String> history;
+int cur;
+    public BrowserHistory(String homepage) {
+        history = new ArrayList<>();
+        history.add(homepage);
+        cur=0;
+    }
+    
+    public void visit(String url) {
+        while(history.size()>cur+1){
+            history.remove(history.size()-1);
+    }
+    history.add(url);
+    cur++;
+    }
+    public String back(int steps) {
+        cur=Math.max(0,cur-steps);
+        return history.get(cur);
+    }
+    
+    public String forward(int steps) {
+        cur=Math.min(history.size()-1,cur+steps);
+         return history.get(cur);
+    }
+}                                    
