@@ -1,0 +1,515 @@
+Given a valid (IPv4) IP address, return a defanged version of that IP address.
+
+A defanged IP address replaces every period "." with "[.]".
+
+ 
+
+Example 1:
+
+Input: address = "1.1.1.1"
+Output: "1[.]1[.]1[.]1"
+Example 2:
+
+Input: address = "255.100.50.0"
+Output: "255[.]100[.]50[.]0"
+ 
+
+Constraints:
+
+The given address is a valid IPv4 address.
+class Solution:
+    def defangIPaddr(self, address: str) -> str:
+        return address.replace(".", "[.]")
+
+//paarseint
+import java.util.Scanner;
+class Main{
+  public static void main(String[] args)
+  {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("enter a:");
+    String a=sc.next();
+    System.out.println("enter a:");
+    String b=sc.next();
+    int Ans=Integer.parseInt(a)+Integer.parseInt(b);
+    System.out.println("answer:"+Ans);
+    
+  }
+}
+
+//import java.util.Scanner;
+class Main{
+  public static void main(String[] args)
+  {
+    Scanner sc = new Scanner(System.in);
+    System.out.println(Integer.sum(12,20));
+    System.out.println(Integer.max(10,20));
+    System.out.println(Integer.min(10,20));
+    
+  }
+}
+
+//LEET 
+class Solution {
+    public int compress(char[] chars) {
+        int i=0;
+        int idx=0;
+        while(i<chars.length){
+            char ch =chars[i];
+            int cnt=0;
+            while(i<chars.length && chars[i]==ch){
+                cnt++;
+                i++;
+            }
+            chars[idx++]=ch;
+            if(cnt>1)
+            {
+                String s=String.valueOf(cnt);
+                for(int j=0;j<s.length();j++)
+                {
+                    chars[idx++] = s.charAt(j);
+                }
+            }
+        }
+    
+    return idx;
+   }
+}
+
+//
+import java.util.Scanner;
+class Main{
+  public static void main(String[] args)
+  {
+    int arr[][]={{1*1,1*2,1*3},{1*2,2*2,2*4},{3*1,3*2,3*3,3*4}};
+    System.out.println(arr[1][1]);
+    
+  }
+}
+
+//import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+          System.out.println(args[1].charAt(1));
+    }
+}
+//wrapper class
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+          System.out.println("auto  boxing;");
+    int i = 20;
+    Integer j = new Integer(i);
+    System.out.println(j);
+       float f = 20;
+    Float f1 = new Float(f);
+    System.out.println(f1);
+       char c = 20;
+    Character c1 = new Character(c);
+    System.out.println(c1);
+    }
+}
+
+//class Main {
+    public static void main(String[] args) {
+
+        System.out.println("Auto-boxing");
+
+        int i = 20;
+        Integer j = new Integer(15);
+        System.out.println(j);
+
+        float f = 20;
+        Float f1 = new Float(12.5);
+        System.out.println(f1);
+
+        char c = 20;
+        Character c1 = new Character('N');
+        System.out.println((int)c1);
+    }
+}
+
+auto unboxing
+class Main {
+    public static void main(String[] args) {
+
+        System.out.println("Auto-unboxing");
+
+        Integer j = new Integer(15);
+        int i=j;
+        System.out.println(j);
+      
+        Float f1 = new Float(12.5);
+        float f=f1;
+        System.out.println(f1);
+
+        
+        Character c1 = new Character('N');
+        char c = c1;
+        System.out.println((int)c1);
+    }
+}
+//narrowing
+class Main {
+    public static void main(String[] args) {
+
+    int i =0;
+    long l=0l;
+    float f=0.00f;
+    double d=0.0D;
+    System.out.println("Narrowing");
+
+    Float f1 = new Float("23.50");
+    i=f1.intValue();
+    System.out.println(i);
+    }
+}
+
+//to store doble string to long
+class Main {
+    public static void main(String[] args) {
+
+    int i =0;
+    long l=0l;
+    float f=0.00f;
+    double d=0.0D;
+    System.out.println("Narrowing");
+
+    Float f1 = new Float("23.50");
+    i=f1.intValue();
+    System.out.println(i);
+    Double d1 = new Double("123.34");
+      l = d1.longValue();
+      System.out.println(l);
+    }
+}
+
+//class Main {
+    public static void main(String[] args) {
+
+    Integer i1=new Integer(100);
+    Integer i2=new Integer("100");
+      Float f1=new Float(100.50);
+      Float f2=new Float("100.50");
+      Float f3=new Float(100.50d);
+      Double d1=new Double(100.50);
+      Double d2=new Double("100.50d");
+      Character c1=new Character("n");
+      Character c2=new Character("ngp");
+  
+    
+    }
+}
+
+//leet
+class Solution {
+    public int[] plusOne(int[] digits) {
+        for (int i = digits.length - 1; i >= 0; i--) {
+            if (digits[i] + 1 != 10) {
+                digits[i] += 1;
+                return digits;
+            }
+            digits[i] = 0;
+        }
+        
+        int[] newDigits = new int[digits.length + 1];
+        newDigits[0] = 1;
+        return newDigits;        
+    }
+}
+
+excwption handling
+
+types of errors
+1----complie time
+1. Missing semicolon.
+2. Missing brackets in classes or methods.
+3. Missing double quotes in strings.
+4. Use of undeclared variables.
+5. Incompatible types in assignments/initialization.
+6. Bad reference to objects.
+7. Use of = in place of ==operator.
+8. An attempt to access a nonexisting file(FileNotFoundException).
+
+2-----------runtime error
+ Sometimes a program may compile successfully creating the .clas file but may not run properly.
+Such programs may produce wrong results due to wrong logic. 
+1. Dividing by zero(ArithmeticException).
+2. Accessing an element that is out of bounds of an array (ArrayIndexOutOfBoundsException).
+3. Trying to store a value an array of an incompatible class or type(ArrayStoreException).
+4. Passing a parameter that is not a valid range or value for a method.
+5. Converting invalid string to a number.*/
+
+3-------------logical error
+age>120
+average>100
+
+
+
+import java.util.Scanner;
+class Main{
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt();
+    try{
+      int c=a/0;
+    System.out.println("ans="+c);
+    }catch(Exception ex){
+      System.out.println(ex.getMessage());
+      int c= a/2;
+      System.out.println("ans : "+c);
+    }
+    System.out.println("hellloooo.....");
+    }
+}
+
+//import java.util.Scanner;
+class Main{
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    int valid=0;int invalid=0,num;
+    for(int i = 0;i<args.length;i++){
+      try{
+      num=Integer.parseInt(args[i]);
+      valid++;
+      continue;
+    }catch(Exception ex){
+        invalid++;
+        continue;
+    }
+  }
+System.out.println("vaalid number:"+valid);
+System.out.println("invalid number:"+invalid);
+    }
+}
+
+//
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            int[] arr = {10, 5};
+            int b = 5;
+
+            int c = arr[0] / arr[2] - b;
+
+            System.out.println("c is :" + c);
+        }
+        catch (ArrayIndexOutOfBoundsException ex) {
+            System.out.println("index error");
+        }
+        catch (ArithmeticException ex) {
+            System.out.println("divide by zero error");
+        }
+    }
+}
+
+//finally
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            int a = 10;
+            int b = 5;
+
+            int c = a/b;
+
+            System.out.println("c is :" + c);
+        }
+        catch (ArithmeticException ex) {
+            System.out.println("divide by zero error");
+        }finally{
+            System.out.println("after the catch block");}
+        }
+    }
+
+//*
+If method returns a value and also has try, catch and finally blocks in it, then following two rules need to follow.
+1) If finally block returns a value then try and catch blocks may or may not return a value.
+
+2) If finally block does not return a value then both try and catch blocks must return a value.
+
+-> If try-catch-finally blocks are returning a value according to above rules, then you should not keep any statements after finally block. Because they become unreachable and in Java.
+
+-> finally block overrides any return values from try and catch blocks.
+*/
+
+import java.util.Scanner;
+
+class Main {
+  static int meth(){
+    try{
+      return 1;
+    }
+    catch(Exception ex){
+      return 2;
+    }
+    finally{
+      return 3;
+    }
+  }
+    public static void main(String[] args) {
+          int ans = meth();
+          System.out.println(ans);
+        }
+    }
+//throw
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+  
+    try{
+      int age=25;
+      if(age>=120){
+        throw new Exception("invalid age");
+      }
+      else{
+        System.out.println("valid age");
+      }
+    }
+    catch(Exception ex){
+      System.out.println(ex.getMessage());
+        }
+    }
+}
+
+//
+import java.util.Scanner;
+class NGPException extends Exception
+  {
+    public NGPException(String msg){
+      super(msg);
+    }
+  }
+class Main {
+    public static void main(String[] args) {
+  
+    try{
+      int age=125;
+      if(age>=120){
+        throw new Exception("invalid age");
+      }
+      else{
+        System.out.println("valid age");
+      }
+    }
+    catch(Exception ex){
+      System.out.println(ex.getMessage());
+        }
+    }
+}
+
+//
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+      char c='A';
+      System.out.println(c-'0');
+      c='a';
+      System.out.println(c-'0');
+      c='1';
+      System.out.println(c-'0');
+      c='A';
+      System.out.println(c-'B');
+      c='a';
+      System.out.println(c-'c');
+        }
+    }
+//
+
+import java.util.Scanner;
+class Main {
+public static void main(String[] args){
+    public static String addStrings(String num1,String num2) {
+      StringBuilder sb=new StringBuilder();
+      int i = num1.length()-1;
+      int j = num2.length()-1;
+      int c = 0;
+      while(i>=0||j>=0||c>0){
+        int v1 = i>=0?num1.charAt(i--)-'0':0;
+        int v2 = j>=0?num2.charAt(j--)-'0':0;
+
+        int sum = v1+v2+c;
+        sb.append(sum%10);
+        c=sum/10;
+      }
+      return sb.reverse().toString();
+    }
+  }
+}
+
+//leet
+67. Add Binary
+Medium
+Topics
+premium lock icon
+Companies
+Given two binary strings a and b, return their sum as a binary string.
+
+ 
+
+Example 1:
+
+Input: a = "11", b = "1"
+Output: "100"
+Example 2:
+
+Input: a = "1010", b = "1011"
+Output: "10101"
+ 
+
+Constraints:
+
+1 <= a.length, b.length <= 104
+a and b consist only of '0' or '1' characters.
+Each string does not contain leading zeros except for the zero itself.
+
+class Solution {
+    public String addStrings(String a, String b) {
+        int i = a.length() - 1;
+        int j = b.length() - 1;
+
+        int c = 0;
+        StringBuilder sb = new StringBuilder();
+        while (i >= 0 || j >= 0 || c > 0) {
+            int sum = c;
+
+            if (i >= 0) {
+                sum += a.charAt(i) - '0';
+                i--;
+            }
+
+            if (j >= 0) {
+                sum += b.charAt(j) - '0';
+                j--;
+            }
+            sb.append(sum % 10);
+            c= sum / 10;
+        }
+      return sb.reverse().toString();
+    }
+}
+
+
+//
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.out);
+        System.out.println(Interger.sum(10,20));
+        System.out.println(Interger.max(10,20));
+        System.out.println(Interger.min(10,20));
+    }
+}
+
+
+
+
+

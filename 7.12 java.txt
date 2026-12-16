@@ -1,0 +1,89 @@
+1//swaping without extra variable 
+public class Main {
+    public static void main(String[] args) {
+
+        int a = 10, b = 20, c = 30;
+
+        a = a + b + c;
+        b = a - (b + c);
+        c = a - (b + c);
+        a = a - (b + c);
+
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
+        System.out.println("c = " + c);
+    }
+}
+
+2//reverse without predefined func or && and any extra variable
+public class Main {
+    public static void main(String[] args) {
+
+        int n = 12345;
+        System.out.println(n%10);
+        n = n / 10;
+        System.out.println(n%10);
+        n = n / 10;
+        System.out.println(n%10);
+        n = n / 10;
+        System.out.println(n%10);
+        n = n / 10;
+        System.out.println(n%10);
+       }
+
+
+3//increment and decrement
+public class Main {
+    public static void main(String[] args) {
+
+        int n = 1;
+        int b;
+        b=n++;
+        
+        System.out.println("n="+n);
+        System.out.println("b="+b);
+        b=++n;
+        System.out.println("n="+n);
+        System.out.println("b="+b);
+        b=n--;
+        System.out.println("n="+n);
+        System.out.println("b="+b);
+        b=--n;
+        System.out.println("n="+n);
+        System.out.println("b="+b);
+            
+        
+       }
+}
+4// RADIS AND AREA 
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("enter the radius");
+            int r = sc.nextInt();
+            float pi = 3.144f;
+            float area = pi*r*r;
+            System.out.println("area is:"+area);
+        
+        
+       }
+}
+5//bitwise operator
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+                int a=60;
+                int b = 13;
+                int c,d,e,f;
+                c=a&b;
+                d=a^b;
+                e=a|b;
+                f=~a;
+                System.out.println("and:"+c);
+                System.out.println("xor="+d);
+                System.out.println("or="+e);
+                System.out.println("not="+f);
+       }
+}

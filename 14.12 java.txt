@@ -1,0 +1,554 @@
+//array list 
+import java.util.ArrayList;
+import java.util.Scanner;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+      ArrayList lst = new ArrayList();
+   System.out.println("enter no:");
+    int no = sc.nextInt();
+    for (int i = 1;i<=no;i++){
+      System.out.println("enter element"+i+";");
+      lst.add(sc.next());
+    }
+    for(Object o:lst)
+      System.out.println(o.toString());
+  }
+}
+
+//hashset doesnot allow duplicate elements
+import java.util.*;
+import java.util.Scanner;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+      HashSet lst = new HashSet<>();
+   System.out.println("enter no:");
+    int no = sc.nextInt();
+    for (int i = 1;i<=no;i++){
+      System.out.println("enter element"+i+";");
+      lst.add(sc.next());
+    }
+    for(Object o:lst)
+      System.out.println(o.toString());
+  }
+}
+leet code
+
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        HashSet <Integer> lst= new HashSet<>();
+        for(int num:nums){
+            if(lst.contains(num))
+                return true;
+            lst.add(num);
+        }
+        return false;
+    }
+}
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+      ArrayList<Integer> lst = new ArrayList<>();
+   System.out.println("enter no:");
+    int no = sc.nextInt();
+    for (int i = 1;i<=no;i++){
+      System.out.println("enter element"+i+";");
+      lst.add(sc.nextInt());
+    }
+    for(Object o:lst)
+      System.out.println(o.toString());
+  }
+}
+
+//to store multiple datatype into an arrayLits
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+       ArrayList<Integer> lst = new ArrayList<>();
+   System.out.println("enter no:");
+    int no = sc.nextInt();
+     for (int i = 1;i<=no;i++){
+      System.out.println("enter element"+i+";");
+      lst.add(sc.nextInt());
+    }
+    sc.nextInt();
+      ArrayList<String> lst1 = new ArrayList<>();
+   System.out.println("enter no:");
+    int no1 = sc.nextInt();
+    for (int i = 1;i<=no;i++){
+      System.out.println("enter element"+i+";");
+      lst1.add(sc.next());
+    }
+    List obj = new ArrayList();
+    obj.add(lst);
+    obj.add(lst1);
+    
+    for(Object o:obj)
+      System.out.println(o.toString());
+  }
+}
+
+//
+
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+import java.util.*;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+       ArrayList<Integer> lst = new ArrayList<>();
+   System.out.println("enter no:");
+    int no = sc.nextInt();
+    sc.nextLine();
+      ArrayList<String> lst1 = new ArrayList<>();
+    for (int i = 1;i<=no;i++){
+      System.out.println("enter name"+i+";");
+      lst1.add(sc.nextLine());
+    }
+      System.out.println("students list:"+lst1);
+      System.out.println("enter name to remove:");
+      lst1.remove(sc.nextLine());
+      System.out.println("list after removed students:"+lst);
+      Collections.sort(lst1);
+      System.out.println("list after stored students:"+lst1);
+      Collections.reverse(lst1);
+      System.out.println("list after reversed students:"+ lst1);
+      System.out.println("total students:"+ lst1.size());
+      System.out.println("enter index to get :");
+      int idx=sc.nextInt();
+      System.out.println("searched students :"+lst1.get(idx));
+      
+  }
+}
+
+output
+enter no:
+3
+enter name1;
+vaishu
+enter name2;
+vidhya
+enter name3;
+dhanalu
+students list:[vaishu, vidhya, dhanalu]
+enter name to remove:
+vidhya
+list after removed students:[]
+list after stored students:[dhanalu, vaishu]
+list after reversed students:[vaishu, dhanalu]
+total students:2
+enter index to get :
+0
+searched students :vaishu
+
+
+//
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+import java.util.*;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+       ArrayList<Integer> lst = new ArrayList<>();
+   System.out.println("enter no:");
+    int no = sc.nextInt();
+    sc.nextLine();
+      ArrayList<String> lst1 = new ArrayList<>();
+    for (int i = 1;i<=no;i++){
+      System.out.println("enter name"+i+";");
+      lst1.add(sc.nextLine());
+    }
+      System.out.println("students list:"+lst1);
+      for(int i =1;i<=5;i++){
+          Collections.shuffle(lst1);
+          System.out.println("list after shuffle:"+lst1);
+          
+      } 
+  }
+}
+
+
+
+output
+enter no:
+2
+enter name1;
+dhanaluy
+enter name2;
+vaishu
+students list:[dhanaluy, vaishu]
+list after shuffle:[dhanaluy, vaishu]
+list after shuffle:[vaishu, dhanaluy]
+list after shuffle:[dhanaluy, vaishu]
+list after shuffle:[vaishu, dhanaluy]
+list after shuffle:[dhanaluy, vaishu]
+
+
+//leet code
+
+public class Solution {
+    public int[] intersection(int[] nums1, int[] nums2) {
+        HashSet<Integer> s1 = new HashSet<>();
+        HashSet<Integer> s2 = new HashSet<>();
+        for (int num:nums1)
+        s1.add(num); 
+        for (int num: nums2) {
+            if
+            (s1.contains(num))
+            {
+                s2.add(num);
+            }
+        }
+        int[] result = new int[s2.size()];
+        int i = 0;
+        for (Integer num : s2) {
+            result[i++] = num;
+        }
+        return result;
+    }
+}
+//leet code
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        HashSet<Integer> set=new HashSet<>();
+        for(int num:nums)
+            set.add(num);
+        int lst = 0;
+        for(int num:set)
+        {
+            if(!set.contains(num-1))
+            {
+                int cnt=1;
+                int cur=num;
+                while(set.contains(cur+1))
+                {
+                    cur++; cnt++;
+                }
+                lst=Math.max(lst,cnt);
+            }
+        }
+        return lst;
+    }
+}
+
+
+//
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+import java.util.*;
+class Main{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+      String[] s={"AA","BB","CC","DD","EE"};
+      ArrayList<String> lst =new ArrayList<>(Arrays.asList(s));
+       Collections.sort(lst);
+      System.out.println("list after shuffle :"+lst);
+      Collections.reverse(lst);
+      System.out.println("list after sort :"+lst); 
+      } 
+  }                                                                                      
+
+
+output
+list after shuffle :[AA, BB, CC, DD, EE]
+list after sort :[EE, DD, CC, BB, AA]
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.List;
+import java.util.*;
+
+class Main {
+    public static void main(String args[]) {
+
+        String[] s = {"CC", "BB", "AA", "DD", "EE"};
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<String> lst = new ArrayList<>(Arrays.asList(s));
+
+        lst.add("AA");
+        lst.add("BB");
+        lst.add("CC");
+        lst.add("DD");
+
+        String[] arr = new String[lst.size()];
+
+        lst.toArray(arr);
+
+        for (String a : arr) {
+            System.out.println("Name :" + a);
+        }
+    }
+}                                                                                                                                                                                                                                                                                                     
+ 
+
+
+output
+Name :CC
+Name :BB
+Name :AA
+Name :DD
+Name :EE
+Name :AA
+Name :BB
+Name :CC
+Name :DD
+
+//hashmap
+
+
+import java.util.Scanner;
+import java.util.*;
+
+class Main {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        HashMap<Integer,String> stu = new HashMap<>();
+
+        stu.put(1,"AA");
+        stu.put(2,"BB");
+        stu.put(3,"CC");
+        stu.put(4,"DD");
+            System.out.println("Name :" + stu);
+        System.out.println("stu key:" + stu.keySet());
+        System.out.println("Name :" + stu.values());
+        System.out.println("reg no :"+stu.containsKey(3));
+            
+        }
+    }                
+
+output
+
+
+Name :{1=AA, 2=BB, 3=CC, 4=DD}
+stu key:[1, 2, 3, 4]
+Name :[AA, BB, CC, DD]
+reg no :true
+
+
+//LEET CODE
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+
+            int r = target - nums[i];
+
+            if (map.containsKey(r)) {
+                return new int[]{map.get(r), i};
+            }
+
+            map.put(nums[i], i);
+        }
+
+        return new int[]{};
+    }
+}
+
+
+//leet code
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if(s.length()!=t.length())
+            return false;
+        char[] s1=s.toCharArray();
+        char[] t1=t.toCharArray();
+        Arrays.sort(s1);
+        Arrays.sort(t1);
+        return Arrays.equals(s1,t1);
+
+    }
+}
+
+
+//
+import java.util.Scanner;
+import java.util.*;
+
+class Main {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        List <String> csbs = new ArrayList<>();
+
+        csbs.add("AA");
+        csbs.add("BB");
+        csbs.add("CC");
+        csbs.add("DD");
+
+        List <String> ece = new ArrayList<>();
+
+        ece.add("AA");
+        ece.add("BB");
+        ece.add("CC");
+        ece.add("DD");
+
+        
+        System.out.println("csbs :" + csbs);
+        System.out.println("ece :" + ece);
+        List<List<String>>dept=new ArrayList<>();
+        dept.add(csbs);
+        dept.add(ece);
+        System.out.println("all list :"+dept);
+            
+        }
+    }                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+
+
+output
+csbs :[AA, BB, CC, DD]
+ece :[AA, BB, CC, DD]
+all list :[[AA, BB, CC, DD], [AA, BB, CC, DD]]
+
+
+//
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        HashMap<String,List<String>> map=new HashMap<>();
+        for(String w:strs){
+            char[] ch=w.toCharArray();
+            Arrays.sort(ch);
+ 
+            String key = new String(ch);
+            map.putIfAbsent(key,new ArrayList<>());
+            map.get(key).add(w);
+        }
+        return new ArrayList<>(map.values());
+    }
+} 
+
+import java.util.Scanner;
+import java.util.*;
+
+class Main {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        LinkedList<String> stu = new LinkedList<>();
+
+        stu.add("BB");
+        stu.add("CC");
+        stu.add("DD");                                    
+        System.out.println("all list :" +stu);
+        stu.addFirst("CC");
+        stu.addLast("BB");
+        System.out.println("all list:"+stu);
+ 
+        }
+    }                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+
+             
+// linkedlisthashset
+mport java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        LinkedList<String> students = new LinkedList<>();
+        HashSet<Integer> regno = new HashSet<>();
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.print("Enter Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter Register Number: ");
+            int r = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter Department: ");
+            String dept = sc.nextLine();
+
+            if (regno.add(r)) {
+                students.add(name + " " + r + " " + dept);
+            } else {
+                System.out.println("Duplicate Register Number!");
+            }
+        }
+
+        System.out.println("\nStudent Details:");
+
+        for (String s : students) {
+            System.out.println(s);
+        }
+
+        sc.close();
+    }
+}
+
+
+output
+Enter number of students: 2
+Enter Name: vidhya
+Enter Register Number: 59
+Enter Department: csbs
+Enter Name: vaishu
+Enter Register Number: 56
+Enter Department: csbs\
+
+Student Details:
+vidhya 59 csbs
+vaishu 56 csbs\que
+
+//leet code
+class Solution {
+    public String removeDuplicates(String s) {
+        ArrayDeque<Character> ad = new ArrayDeque<>();
+        for(int i =0;i<s.length();i++){
+            char ch = s.charAt(i);
+            if(!ad.isEmpty() && ad.peek()==ch){
+                ad.pop();
+            }
+            else
+            ad.push(ch);
+        }
+    StringBuilder res=new StringBuilder();
+    while(!ad.isEmpty())
+    res.append(ad.removeLast());
+    return res.toString();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

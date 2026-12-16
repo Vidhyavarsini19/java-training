@@ -1,0 +1,462 @@
+streams
+
+generating numbers dynamically
+
+import java.util.Arrays;
+class Main {
+    public static void main(String[] args) {
+        int arr[]={10,20,30,40,50};
+        Arrays.stream(arr).forEach(System.out::println);      
+    }
+}
+
+
+output
+10
+20
+30
+40
+50
+
+//
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,50).toArray();
+        System.out.println(Arrays.toString(arr));      
+    }
+}
+
+output:
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,50).toArray();
+        int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+        System.out.println(Arrays.toString(res));      
+    }
+}
+
+output
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,50).toArray();
+        int sum=Arrays.stream(arr).sum();
+        int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+        System.out.println(Arrays.toString(res));
+        //for odd number
+        Arrays.stream(arr).filter(n->n%2!=0).forEach(System.out::println);
+    }
+}                
+
+output
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+23
+25
+27
+29
+31
+33
+35
+37
+39
+41
+43
+45
+47
+49
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+
+class Main {
+    public static void main(String[] args) {
+
+        System.out.println("sum is: " +
+            Arrays.stream(IntStream.range(1, 10).toArray()).sum());
+
+        System.out.println("max is: " +
+            Arrays.stream(IntStream.range(1, 50).toArray()).max().getAsInt());
+    }
+}
+
+output
+sum is: 45
+max is: 49
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+
+class Main {
+    public static void main(String[] args) {
+        int[] arr={2,3,4,5,6};
+        Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+    }
+}   
+
+
+4
+9
+16
+25
+36
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {50, 10, 5, 2, 40, 7};
+
+        Arrays.stream(arr)
+              .filter(n -> n >= 10)
+              .forEach(e -> System.out.println(e+" "));
+    }
+}
+
+output:
+50 
+10 
+40 
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {50, 10, 5, 2, 40, 7};
+
+        Arrays.stream(arr)
+              .map(n -> Math.abs(n))
+              .forEach(e -> System.out.print(e+" "));
+    }
+} 
+
+output
+50 10 5 2 40 7 
+
+//distict
+import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {50, 10, 5, 2, 40, 7};
+
+        Arrays.stream(arr)
+              .distinct()
+              .forEach(e -> System.out.print(e+" "));
+    }
+}
+
+50 10 5 2 40 7 
+
+
+//leet code
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int n:nums){
+        map.put(n, map.getOrDefault(n, 0) + 1);
+        }
+        List<Integer> lst=new ArrayList<>(map.keySet());
+        lst.sort((a,b)->map.get(b)-map.get(a));
+        int []res=new int[k];
+        for(int i=0;i<k;i++){
+            res[i]=lst.get(i);
+        }
+        return res;
+    }
+}
+
+mport java.util.*;
+
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int n:nums)
+        {
+            map.put(n,map.getOrDefault(n,0)+1);
+                    }
+        List<Integer> lst=new ArrayList<>(map.keySet());
+        lst.sort((a,b)->map.get(b)-map.get(a));
+        int res[]=new int[k];
+        for(int i=0;i<k;i++)
+           res[i]=lst.get(i);
+        return res;
+    }
+}
+class Main
+{
+public static void main(String args[])
+{
+int nums[] = {1,1,1,2,2,3};
+Solution s=new Solution();
+int res[]=s.topKFrequent(nums,2);
+for(int r:res)
+System.out.print(r + " ");
+}}
+
+//leet 1365. How Many Numbers Are Smaller Than the Current Number
+
+class Solution {
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+       return Arrays.stream(nums).map(n->(int)Arrays.stream(nums).filter(x->x<n).count()).toArray();
+    }
+}
+
+1295. Find Numbers with Even Number of Digits
+
+class Solution {
+    public int findNumbers(int[] nums) {
+
+        return (int) Arrays.stream(nums)
+                .filter(n -> String.valueOf(n).length() % 2 == 0)
+                .count();
+    }
+}
+
+414. Third Maximum Number
+
+class Solution {
+    public int thirdMax(int[] nums) {
+       int[] res= Arrays.stream(nums).distinct().sorted().toArray();
+       if(res.length<3)
+       return res[res.length-1];
+
+       return res[res.length-3];
+    }
+}   
+
+----------------------------------------------------------------------------------------
+OPPS
+
+import java.util.*;
+
+class Emp {
+    void display() {
+        System.out.println("from method");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();//new operator keyword create an instant
+        e.display();
+    }
+}
+
+//USING INPUTS
+
+import java.util.*;
+
+class Emp {
+    int epno,salary;//instance variabale
+    String name;
+    void input(int e,int s,String na)//parameter variable
+    {
+        epno=e;
+        salary=s;
+        name=na;
+    }
+    void display() {
+        System.out.println("epno:"+ epno);
+        System.out.println("salary:"+salary);
+        System.out.println("name :"+name);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();//new operator keyword create an instant
+        e.input(4001,200000,"vidhya");
+        e.display();
+    }
+}
+
+
+OUTPUT
+epno:4001
+salary:200000
+name :Vidhya
+
+
+//real 
+import java.util.*;
+import java.util.Scanner;
+
+class Emp {
+    int epno,salary;//instance variabale
+    String name;
+    void input(int e,int s,String na)//parameter variable
+    {
+        epno=e;
+        salary=s;
+        name=na;
+    }
+    void display() {
+        System.out.println("epno:"+ epno);
+        System.out.println("salary:"+salary);
+        System.out.println("name :"+name);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("enter the no:");
+        int no=sc.nextInt();
+        sc.nextLine();
+        Emp e[] = new Emp[no];
+        for(int i =0;i<no;i++){
+        
+            System.out.println("enter name:");
+            String na=sc.nextLine();
+            System.out.println("enter the empno:");
+            int epno=sc.nextInt();
+            System.out.println("enter the salary");
+            int salary=sc.nextInt();
+            e[i]=new Emp();
+            e[i].input(epno,salary,na);
+            sc.nextLine();
+        }
+        for(int i = 0;i<0;i++)
+        e[i].display();
+    }
+}
+
+
+output
+enter the no:
+2
+enter name:
+vaishu
+enter the empno:
+999
+enter the salary
+10100101
+enter name:
+vidhya
+enter the empno:
+59
+enter the salary
+2020202
+
+
+//leet code
+705. Design HashSet
+
+class MyHashSet {
+    boolean[] set;
+
+    public MyHashSet(){
+        set=new boolean[1000001];
+    }
+    
+    public void add(int key) {
+        set[key]=true;
+    }
+    
+    public void remove(int key) {
+        set[key]=false;
+    }
+    
+    public boolean contains(int key) {
+    return set[key];  
+    }
+
+//leet code 
+class MyHashMap {
+int[] arr;
+    public MyHashMap() {
+         arr = new int[1000001];
+         for(int i=0;i<arr.length;i++)
+             arr[i]=-1;
+    }
+    
+    public void put(int key, int value) {
+        arr[key]=value;
+    }
+    
+    public int get(int key) {
+       return arr[key];
+    }
+    
+    public void remove(int key) {
+        arr[key]=-1;
+    }
+}
+
+
+//this keyword
+import java.util.Scanner;
+class Emp // Emp - name of class
+{
+int eno,sal; // instance variable
+String ename,dept; // instance variable
+void input(int eno,int sal,String ename,String dept)
+{
+this.eno=eno; // this refers current object
+this.sal=sal;
+this.ename=ename;
+this.dept=dept;
+} 
+void display()
+{
+System.out.println("Emp No : " + eno);
+System.out.println("Emp Sal : " + sal);
+System.out.println("Emp Name : " + ename);
+System.out.println("dept name:"+dept);
+}
+} 
+
+public class Main{
+    public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+   Emp e=new Emp();
+    System.out.print("Enter Name :");
+   String na=sc.nextLine();
+   System.out.print("Enter Regno :");
+    int r=sc.nextInt();
+   System.out.print("Enter Salary :");
+   int s=sc.nextInt();
+   System.out.println("enter dept:");
+   String dept=sc.nextLine();
+  e.input(r,s,na,dept);
+  e.display();
+}
+
+// concat()
+
+class Main{
+    public static void main(String args[]){
+        String s="ngp";
+        System.out.println(s);
+        s.concat("coimbatore");//doesnot allow to change
+        System.out.println(s);
+    }
+}
+
+
