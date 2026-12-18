@@ -1,0 +1,627 @@
+class
+---------------------
+abstract class
+----------
+import java.util.*;
+abstract class Emp{
+    void display(){
+        System.out.println("from method");
+    }
+}
+class Manager extends Emp{
+    
+}
+public class Main{
+    public static void main(String[] args){
+        Manager e = new Manager();
+        e.display();
+    }
+}
+output
+from method
+--------------------
+final class 
+
+
+final class Emp {
+    void display() {
+        System.out.println("from method");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();
+        e.display();
+    }
+}
+
+output
+from method
+
+error: cannot inherit from final Emp
+class Manager extends Emp{
+
+-----------------------------------------------
+singelton class
+
+class Emp {
+      private static Emp e = new Emp();//creating reference
+      public static Emp getReference(){//Emp is a return type-it can return a obj/ref variable
+          System.out.println("reference:"+ e);
+          return e;
+      }
+      protected static void method(String dept)
+    {
+        System.out.println("method for singleton-dept :"+dept);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Emp e1 = Emp.getReference();
+        e1.method("sales dept");
+        Emp e = Emp.getReference();
+        e.method("purchase dept");
+    }
+}
+
+output
+
+reference:Emp@2a139a55
+method for singleton-dept :sales dept
+reference:Emp@2a139a55
+method for singleton-dept :purchase dept
+
+----------------------------------------------------------------------
+
+anonymous class
+
+
+class Emp {
+     void method(){
+        System.out.println("from anonymous class");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Emp().method();// no need to create reference variable.but can use only once
+    }
+}
+
+
+output
+from anonymous class 
+--------------------------------------------------------------------------------------------
+nested class
+
+class Dept {//nested class-outer
+    private class Stu{//inner class
+        public void print()
+        {
+        System.out.println("student details");
+    }
+}
+  void display_stu(){
+    Stu s=new Stu();
+    s.print();
+  }
+}
+public class Main {
+    public static void main(String[] args) {
+        Dept d= new Dept();
+        d.display_stu();
+    }
+}
+
+output
+student details
+------------------------------------------------------------------------------------------------
+static class
+
+class Dept {
+    private static String msg="static msg";
+    private String msg1="non static msg";
+        public static class Manager
+        {
+            public void printMessage(){
+                System.out.println("student details");
+            }
+        }
+    public class Emp{
+        public void display(){
+            System.out.println(msg+"from Emp");
+            System.out.println(msg1+"from Emp");
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Dept.Manager m = new Dept.Manager();
+        m.printMessage();
+        Dept d=new Dept();
+        Dept.Emp e = d.new Emp();
+        e.display();
+    }
+}
+
+output
+student details
+static msgfrom Emp
+non static msgfrom Emp
+
+rules----------
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+
+--------------------------------------------------------------------------------------------------
+
+packages 
+
+package zoho;
+
+class Tech {
+    public void display() {
+        System.out.println("java lang");
+        System.out.println("python lang");
+    }
+}
+------------------------------------------------------------------
+Access specifiers 
+
+
+class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void display(){
+            System.out.println("default :"+ def1);
+             System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+        }
+    }
+class Main {
+    public static void main(String args[]) {
+        A a = new A();
+        a.display();
+    }
+}
+
+output
+default :100
+private :100
+protected :100
+public :100
+
+------------------------------------------------------
+
+class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA(){
+            System.out.println("default :"+ def1);
+             System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+        }
+    }
+class B extends A{
+    void displayB(){
+            System.out.println("default :"+ def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+    //subclass doesnt work private 
+}
+}
+class Main {
+    public static void main(String args[]) {
+        A a = new A();
+        a.displayA();
+        B b=new B();
+        b.displayB();
+    }
+}
+
+----------------------------------------------------------
+by using object without extends in class c
+
+
+class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA(){
+            System.out.println("default :"+ def1);
+             System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+        }
+    }
+class B extends A{
+    void displayB(){
+            System.out.println("default :"+ def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+}
+}
+class C{
+    void displayC(){
+        A obja=new A();
+           System.out.println("default :"+ obja.def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ obja.pro1);
+             System.out.println("public :"+ obja.pub1);
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        System.out.println("----------A------");
+        A a = new A();
+        a.displayA();
+        System.out.println("----------B------");
+        B b=new B();
+        b.displayB();
+        System.out.println("----------C------");
+        C c=new C();
+        c.displayC();
+    }
+}
+
+
+output
+----------A------
+default :100
+private :100
+protected :100
+public :100
+----------B------
+default :100
+protected :100
+public :100
+----------C------
+default :100
+protected :100
+public :100
+---------------------------------------------------------------------------------
+
+different package subclass
+
+package pack1;
+public class D
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+    }
+
+//create a file named D.java
+
+import pack1.D;
+    class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA(){
+            System.out.println("default :"+ def1);
+             System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+        }
+    }
+class B extends A{
+    void displayB(){
+            System.out.println("default :"+ def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+}
+}
+class C{
+    void displayC(){
+        A obja=new A();
+           System.out.println("default :"+ obja.def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ obja.pro1);
+             System.out.println("public :"+ obja.pub1);
+    }
+}
+class E extends D
+{
+void displayE(){
+             System.out.println("default :"+ def2);
+             System.out.println("private :"+ pri2);
+             System.out.println("protected :"+ pro2);
+             System.out.println("public :"+ pub2);
+}
+}
+class Main {
+    public static void main(String args[]) {
+        System.out.println("----------A------");
+        A a = new A();
+        a.displayA();
+        System.out.println("----------B------");
+        B b=new B();
+        b.displayB();
+        System.out.println("----------C------");
+        C c=new C();
+        c.displayC();
+        System.out.println("----------D------");
+        D c=new D();
+        d.displayD();
+
+    }
+}
+
+// create a folder named pack1 and Main.java
+-------------------------------------------------------------------------------------
+non subclass
+
+import pack1.D;
+    class A
+    {
+        int def1=100;
+        private int pri1=100;
+        protected int pro1=100;
+        public int pub1=100;
+        void displayA(){
+            System.out.println("default :"+ def1);
+             System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+        }
+    }
+class B extends A{
+    void displayB(){
+            System.out.println("default :"+ def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ pro1);
+             System.out.println("public :"+ pub1);
+}
+}
+class C{
+    void displayC(){
+        A obja=new A();
+           System.out.println("default :"+ obja.def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ obja.pro1);
+             System.out.println("public :"+ obja.pub1);
+    }
+}
+class E extends D
+{
+void displayE(){
+             System.out.println("default :"+ def2);
+             System.out.println("private :"+ pri2);
+             System.out.println("protected :"+ pro2);
+             System.out.println("public :"+ pub2);
+}
+}
+class F{
+    void displayF(){
+        D objd=new D();
+           System.out.println("default :"+ objd.def1);
+             //System.out.println("private :"+ pri1);
+             System.out.println("protected :"+ objd.pro1);
+             System.out.println("public :"+ objd.pub1);
+class Main {
+    public static void main(String args[]) {
+        System.out.println("----------A------");
+        A a = new A();
+        a.displayA();
+        System.out.println("----------B------");
+        B b=new B();
+        b.displayB();
+        System.out.println("----------C------");
+        C c=new C();
+        c.displayC();
+        System.out.println("----------D------");
+        D d=new D();
+        d.displayD();
+        System.out.printl("------------F---------");
+        F f=new F();
+        f.displayF();
+
+    }
+}
+--------------------------------------------------------
+getter/setter method
+  
+
+class Student {
+    private String name;
+    private int age;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();
+
+        s.setName("rohit");
+        s.setAge(19);
+
+        System.out.println("Name: " + s.getName());
+        System.out.println("Age: " + s.getAge());
+    }
+}
+
+output
+Name: rohit
+Age: 19 
+
+--------------------------------
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+import java.util.*;
+class Student
+{
+private String name;
+private int age;
+public String getName() {
+return name;
+}
+public void setName(String name) {
+this.name = name;
+}
+public int getAge() {
+return age;
+}
+public void setAge(int age) {
+this.age = age;
+}
+}
+class Main 
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int a=sc.nextInt();
+Student stu[]=new Student[a];
+sc.nextLine();
+for(int i=0;i<a;i++){
+System.out.print("\nEnter Name : ");
+String name=sc.nextLine();
+System.out.print("Enter Age : ");
+int age=sc.nextInt();
+sc.nextLine();
+stu[i]=new Student();
+stu[i].setName(name);
+stu[i].setAge(age);
+}
+for(int i=0;i<a;i++){
+System.out.println("Name is: " + stu[i].getName());
+System.out.println("Age is: " + stu[i].getAge());
+}
+}
+}
+
+
+output
+
+}
+}
+}
+21.6s
+Enter No : 3
+
+Enter Name : vidhya
+Enter Age : 18
+
+Enter Name : vais
+Enter Age : 19
+
+Enter Name : dhanu
+Enter Age : 4
+Name is: vidhya
+Age is: 18
+Name is: vais
+Age is: 19
+Name is: dhanu
+Age is: 4
+
+//leet code 1352
+
+class ProductOfNumbers {
+ArrayList<Integer> lst;   
+    public ProductOfNumbers() {
+        lst=new ArrayList<>();
+        lst.add(1);
+    }
+    
+    public void add(int num) {
+        if(num==0){
+            lst.clear();
+            lst.add(1);
+        }
+        else
+        {
+            int last=lst.get(lst.size()-1);
+            lst.add(last*num);
+        }
+    }
+    
+    public int getProduct(int k) {
+        int n=lst.size();
+        if(k>=n){
+            return 0;
+        }
+        return lst.get(n-1)/lst.get(n-k-1);
+    }
+}
+
+
+
+3959. Check Good Integer
+class Solution {
+    public boolean checkGoodInteger(int n) {
+        int digitsum=0,sqrsum=0;
+        while(n>0){
+            int dig=n%10;
+            digitsum+=dig;
+            sqrsum+=dig*dig;
+            n=n/10;
+        }
+        return sqrsum-digitsum>=50;
+    }
+}
+
+//leet code
+class Solution {
+    public int romanToInt(String s) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+        int res=0;
+        for(int i=0;i<s.length();i++){
+            int curr=map.get(s.charAt(i));
+            if(i+1<s.length()&&curr<map.get(s.charAt(i+1))){
+                res=res-curr;
+            }
+            else{
+                res=res+curr;
+            }
+            }
+        return res;
+}
+}
+
+
+
+
+                                                                                                                       
