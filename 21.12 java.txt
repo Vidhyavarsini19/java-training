@@ -1,0 +1,475 @@
+//method overloading
+
+class Emp {
+    String name;
+    int sal, regno;
+    public void display() {
+        System.out.println("from default function");
+    }
+
+    public void display(String name) {
+        this.name = name;
+    }
+
+    public void display(int regno, int sal) {
+        this.regno = regno;
+        this.sal = sal;
+
+        System.out.println("reg no:" + this.regno);
+        System.out.println("name:" + this.name);
+        System.out.println("salary:" + this.sal);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();
+
+        e.display();
+        e.display("ABC");
+        e.display(1001, 2000000);
+    }
+}
+
+output 
+from default function
+reg no:1001
+name:ABC
+salary:2000000
+-------------------------------------------------------------------------
+ //with static keyword
+
+class Emp {
+    static String name;
+    static int sal, regno;
+    static void display() {
+        System.out.println("from default function");
+    }
+
+    public void display(String name) {
+        Emp.name = name;
+    }
+
+    public void display(int regno, int sal) {
+        Emp.regno = regno;
+        Emp.sal = sal;
+
+        System.out.println("reg no:" + Emp.regno);
+        System.out.println("name:" + Emp.name);
+        System.out.println("salary:" + Emp.sal);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();
+
+        e.display();
+        e.display("ABC");
+        e.display(1001, 2000000);
+    }
+}
+
+output
+from default function
+reg no:1001
+name:ABC
+salary:2000000
+--------------------------------------------------------------------------
+
+class Emp {
+    static String name;
+    static int sal, regno;
+    static void display() {
+        System.out.println("from default function");
+    }
+    static void display(String name) {
+        Emp.name = name;
+        System.out.println("name: " + Emp.name);
+    }
+    static void display(int regno, int sal) {
+        Emp.regno = regno;
+        Emp.sal = sal;
+        System.out.println("reg no: " + Emp.regno);
+        System.out.println("name: " + Emp.name);
+        System.out.println("salary: " + Emp.sal);
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Emp.display();
+        Emp.display("ABC");
+        Emp.display(1001, 2000000);
+    }
+}
+ouput
+from default function
+name: ABC
+reg no: 1001
+name: ABC
+salary: 2000000
+---------------------------------------------------------------------------------------
+//constructor overloading
+
+class Emp {
+    String name;
+    int sal, regno;
+    public Emp() {
+        System.out.println("from default function");
+    }
+    public Emp(String name) {
+        this.name = name;
+        System.out.println("name:"+name);
+    }
+    public Emp(int regno, int sal) {
+        this.regno = regno;
+        this.sal = sal;
+        System.out.println("reg no: " + regno);
+        System.out.println("name: " + name);
+        System.out.println("salary: " +sal);
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Emp  e = new Emp();
+        e = new Emp("XYZ");
+        e = new Emp(1002,2500000);
+    }
+}
+output
+from default function
+name:XYZ
+reg no: 1002
+name: null
+salary: 2500000
+----------------------------------------------------------------------------
+//overriding
+
+class Emp {
+    String Empname;
+    void display(){
+        System.out.println("Employee Name:"+ Empname);
+    }
+}
+class Manager extends Emp{
+    String Manname;
+    void display(){
+        System.out.println("emp name " + Empname);
+        System.out.println("Manager name: " + Manname);
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager();
+        m.Empname = "ABC";
+        m.Manname = "XYZ";
+        m.display();
+    }
+}
+
+output
+emp name ABC
+Manager name: XYZ
+-----------------------------------------------------------------------------
+//super keyword in overriding
+class Emp {
+    String Empname;
+    void display(){
+        System.out.println("Employee Name:"+ Empname);
+    }
+}
+class Manager extends Emp{
+    String Manname;
+    @Override
+    void display(){
+    super.display();//calls parent class display()
+        System.out.println("Manager name: " + Manname);
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager();
+        m.Empname = "ABC";
+        m.Manname = "XYZ";
+        m.display();
+    }
+}
+
+output
+Employee Name:ABC
+Manager name: XYZ
+------------------------------------------------------------------------------------
+// 2 constructor(sub and base class)
+class Emp {
+    String Empname;
+    public Emp(){
+        System.out.println("from base class constructor");
+    }
+}
+class Manager extends Emp{
+    public Manager(){
+        System.out.println("sub class Constructor");
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager();
+    }
+}
+
+output:
+from base class constructor
+sub class Constructor
+--------------------------------------------------------------------------------
+
+//super method
+
+class Emp {
+    String name;
+    public Emp(String name){
+        this.name=name;
+    }
+}
+class Manager extends Emp{
+    String mname;
+    public Manager(String ename,String mname){
+        super(ename);
+        this.mname=mname;
+        System.out.println("Emp Name:"+name);
+        System.out.println("manager name:"+mname);
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager("ABC","XYZ");
+    }
+}
+
+output
+Emp Name:ABC
+manager name:XYZ
+--------------------------------------------------------------------------------------
+instanceof operator keyword
+
+class A { int i,j;}
+class B { int i,j;}
+class C extends A { int k;}
+class Main{
+    public static void main(String[] args){
+        A a = new A();
+        B b = new B();
+        C c = new C();
+        if(a instanceof A)
+            System.out.println("a is instance of A");
+        if(b instanceof B)
+            System.out.println("b is instance of B");
+        if(c instanceof C)
+            System.out.println("c is instance of C");
+        if(c instanceof A)
+            System.out.println("c CAN BE CAST TO A");
+        if(a instanceof C){
+            System.out.println("a CAN BE CAST TO C");
+        }else{
+             System.out.println("a CAN NOT BE CAST TO C");
+        }
+         System.out.println();
+    }
+}
+
+output
+
+        }
+         System.out.println();
+    }
+}
+890 ms
+a is instance of A
+b is instance of B
+c is instance of C
+c CAN BE CAST TO A
+a CAN NOT BE CAST TO C
+
+---------------------------------------------------------------------------
+tostring 
+
+class Test{
+    public String toString(){
+        String s="this is from test classss";
+        return s;
+    }
+}
+
+class Main{
+    public static void main(String[] args){
+        Test t = new Test();
+        System.out.println(t);
+    }
+}
+
+this is from test classss
+----------------------------------------------------------------------------------------
+//copy an array 
+1st method (clone method)
+
+    public static void main(String args[]){
+        int arr1[]={10,20,30,40,50};
+        int arr2[]=arr1;
+        int arr3[]=arr2.clone();
+
+        System.out.println("ref of arr1:"+arr1);
+         System.out.println("ref of arr1:"+arr2);
+         System.out.println("ref of arr1:"+arr3);
+
+        System.out.println("");
+        for(int i1:arr1)
+             System.out.print(" " + i1);
+         System.out.println("");
+        for(int i2:arr2)
+             System.out.print(" "+i2);
+         System.out.println("");
+        for(int i3:arr3)
+             System.out.print(" "+i3);
+    }
+}
+
+output
+ref of arr1:[I@8e0379d
+ref of arr1:[I@8e0379d
+ref of arr1:[I@341b80b2
+
+ 10 20 30 40 50
+ 10 20 30 40 50
+ 10 20 30 40 50
+--------------------------------------------
+system.arraycopy method
+
+class Main{
+    public static void main(String args[]){
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        System.arraycopy(arr1,0,hold,0,arr1.length-1);
+        System.out.println("");
+        for(int i:hold)
+             System.out.print(" " + i);
+    }
+}
+
+output
+10 20 30 40 60 50 40 30 20 10
+
+--------------------------------------------------------------------------
+ss Main{
+    public static void main(String args[]){
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        System.arraycopy(arr1,0,hold,0,arr1.length);
+        System.out.println("");
+        for(int i:hold)
+             System.out.print(" " + i);
+    }
+}
+
+output
+10 20 30 40 50 50 40 30 20 10
+-----------------------------------------------------------------------------------
+class Main{
+    public static void main(String args[]){
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        System.arraycopy(arr1,0,hold,arr1.length,arr1.length);
+        System.out.println("");
+        for(int i:hold)
+             System.out.print(" " + i);
+    }
+}
+
+output
+100 90 80 70 60 10 20 30 40 50  
+
+//leet code 355
+
+class Twitter {
+    class Tweet
+    {
+        int id,time;
+        public Tweet(int id,int time)
+        {
+            this.id=id;
+            this.time=time;
+        }
+    }
+    class FeedNode
+    {
+        int userid,idx;
+        Tweet tweet;
+        public FeedNode(int userid,int idx,Tweet tweet)
+        {
+            this.userid=userid;
+            this.idx=idx;
+            this.tweet=tweet;
+        }
+    }
+    Map<Integer,List<Tweet>> tweets;
+    Map<Integer,Set<Integer>> following;
+    int time=0;
+    public Twitter() {
+        tweets=new HashMap<>();
+        following=new HashMap<>();
+    }
+
+    public void postTweet(int userId, int tweetId) {
+        tweets.putIfAbsent(userId,new ArrayList<>());
+        tweets.get(userId).add(new Tweet(tweetId,time++));
+    }
+    public List<Integer> getNewsFeed(int userId) {
+        List<Integer> res=new ArrayList<>();
+        PriorityQueue<FeedNode> p1=new PriorityQueue<>(
+            (a,b)->b.tweet.time-a.tweet.time);
+        Set<Integer> users=new HashSet<>(following.getOrDefault(userId,new HashSet<>()));
+        users.add(userId);
+        for(int id:users)
+        {
+            List<Tweet> lst=tweets.get(id);
+            if(lst!=null && !lst.isEmpty())
+            {
+                int idx=lst.size()-1;
+                p1.offer(new FeedNode(id,idx,lst.get(idx)));
+            }
+        }
+        while(!p1.isEmpty() && res.size()<10)
+        {
+            FeedNode node=p1.poll();
+            res.add(node.tweet.id);
+            if(node.idx>0)
+            {
+                int nextidx=node.idx-1;
+                List<Tweet> lst=tweets.get(node.userid);
+                p1.offer(new FeedNode(node.userid,nextidx,lst.get(nextidx)));
+            }
+        }
+          return res;
+}
+
+public void follow(int followerId, int followeeId) {
+    following.putIfAbsent(followerId, new HashSet<>());
+    following.get(followerId).add(followeeId);
+}
+
+public void unfollow(int followerId, int followeeId) {
+    if (following.containsKey(followerId)) {
+        following.get(followerId).remove(followeeId);
+    }
+  }
+}
+    
+
+
+
+
+
+
+
+
+
+
+
