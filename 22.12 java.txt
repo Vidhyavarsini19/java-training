@@ -1,0 +1,487 @@
+interface
+
+interface Calculation {
+    public int salcal(int sal);
+}
+class Emp implements Calculation {
+    public int salcal(int sal) {
+        return sal + (sal * 50 / 100);
+    }
+}
+class Manager implements Calculation {
+    public int salcal(int sal) {
+        return sal + (sal * 50 / 100);
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Calculation c;
+        Emp e = new Emp();
+        Manager m = new Manager();
+        c = e;
+        System.out.println("Employee salary: " + c.salcal(30000));
+        c = m;
+        System.out.println("Manager salary: " + c.salcal(30000));
+    }
+}
+
+OUTPUT
+Employee salary: 45000
+Manager salary: 450
+-------------------------------------------------------------------
+class student {
+    int rollnumber;
+
+    void getnumber(int n) {
+        rollnumber = n;
+    }
+
+    void putnumber() {
+        System.out.println("Roll Number : " + rollnumber);
+    }
+}
+
+class Test extends student {
+    float part1, part2;
+
+    void getmarks(float m1, float m2) {
+        part1 = m1;
+        part2 = m2;
+    }
+
+    void putmarks() {
+        System.out.println("Mark obtained");
+        System.out.println("Part 1 = " + part1);
+        System.out.println("Part 2 = " + part2);
+    }
+}
+
+interface Sports {
+    float sportwt = 6.0F;
+}
+
+class Result extends Test implements Sports {
+    float total;
+
+    public void putwt() {
+        System.out.println("Sport Wt = " + sportwt);
+    }
+
+    void display() {
+        total = part1 + part2 + sportwt;
+
+        putnumber();
+        putmarks();
+        putwt();
+
+        System.out.println("Total Score = " + total);
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+        Result stu1 = new Result();
+
+        stu1.getnumber(1234);
+        stu1.getmarks(27.5F, 33.0F);
+        stu1.display();
+    }
+}
+
+output
+Roll Number : 1234
+Mark obtained
+Part 1 = 27.5
+Part 2 = 33.0
+Sport Wt = 6.0
+Total Score = 66.5
+-------------------------------------------------------------------------------
+interface Addition {
+    int sum(int a, int b);
+}
+interface Subtraction {
+    int sub(int a, int b);
+}
+class Emp implements Addition, Subtraction{
+    public int sum(int a,int b){
+        return a+b;
+    }
+    public int sub(int a,int b){
+        return a-b;
+    }
+}
+class Manager implements Addition, Subtraction {
+    public int sum(int a, int b) {
+        return a + b + 500;
+    }
+    public int sub(int a, int b) {
+        return a - b - 200;
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Manager obj = new Manager();
+        int sum1=obj.sum(100,200);
+        int sub1=obj.sub(100,200);
+        System.out.println("sum result:"+sum1);
+        System.out.println("sub result:"+sub1);
+        Emp o = new Emp();
+        int sum3=o.sum(100,200);
+        int sub3=o.sub(100,200);
+        System.out.println("sum result:"+sum3);
+        System.out.println("sub result:"+sub3);
+    }
+}
+output
+sum result:800
+sub result:-300
+sum result:300
+sub result:-100
+--------------------------------------------------------------------
+ interface Addition {
+    int sum(int a, int b);
+}
+interface Subtraction {
+    int sub(int a, int b);
+}
+class Emp implements Addition, Subtraction{
+    public int sum(int a,int b){
+        return a+b;
+    }
+    public int sub(int a,int b){
+        return a-b;
+    }
+}
+class Manager implements Addition, Subtraction {
+    public int sum(int a, int b) {
+        return a + b + 500;
+    }
+    public int sub(int a, int b) {
+        return a - b - 200;
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Addition add;
+        Subtraction subb;
+        Manager obj = new Manager();
+        Emp o = new Emp();
+        add=o;
+        subb=o;
+        System.out.println("emp sum result:"+add.sum(100,5));
+        System.out.println("emp sub result:"+subb.sub(100,5));
+        add=obj;
+        subb=obj;
+        System.out.println("m sum result:"+add.sum(10,5));
+        System.out.println("m sub result:"+subb.sub(10,5));
+    }
+}
+
+output
+emp sum result:105
+emp sub result:95
+m sum result:515
+m sub result:-195 
+---------------------------------------------------------------------------------------------
+lambda express(temprory)
+@FunctionalInterface
+
+interface print {
+    public int meth(int a);
+}
+class Main {
+    public static void main(String args[]) {
+        print p=(num)->num+10;//lamda expression
+        System.out.println("Ans:"+p.meth(1));
+    }
+}
+
+output
+Ans:11
+------------------------------------------------------------------------
+@FunctionalInterface
+
+interface StringConcat {
+    public String con(String a,String b);
+}
+class Myclass1{
+    void display(){
+     StringConcat s=(s1,s2)->s1+s2;
+     System.out.println("Ans:"+s);
+}
+}
+class Myclass2{
+    void display(){
+     StringConcat s=(s1,s2)->"Mr."+ s1+s2;
+     System.out.println("ans :"+s);
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Myclass1 m1=new Myclass1();
+        Myclass2 m2=new Myclass2();
+        m1.display();
+        m2.display();
+    }
+}
+
+output
+Ans:Myclass1$$Lambda/0x00007a1954001000@14ae5a5
+Ans :Myclass2$$Lambda/0x00007a1954001220@2503dbd3
+----------------------------------------------------------------------
+@FunctionalInterface
+
+interface StringConcat {
+    public String con(String a,String b);
+}
+class Myclass1{
+    void display(){
+     StringConcat s=(s1,s2)->s1+s2;
+     System.out.println("ans :"+s.con("hello....","world")); 
+}
+}
+class Myclass2{
+    void display(){
+     StringConcat s=(s1,s2)->"Mr."+ s1+s2;
+     System.out.println("ans :"+s.con("hello....","world"));
+    }
+}
+class Main {
+    public static void main(String args[]) {
+        Myclass1 m1=new Myclass1();
+        Myclass2 m2=new Myclass2();
+        m1.display();
+        m2.display();
+    }
+}
+output
+Ans:Myclass1$$Lambda/0x00007857f8001000@14ae5a5
+ans :Mr.hello....world
+----------------------------------------------------------------------
+interface Test
+{
+void meth(); // method declaration
+default void meth1() // default method implementation
+{
+System.out.println("From default method");
+}
+}
+class Emp implements Test
+{
+public void meth()
+{
+System.out.println("From interface method");
+}
+}
+class Main
+{
+    public static void main(String args[])
+    {
+        Test t;
+        Emp e=new Emp();
+        t=e;
+        t.meth();
+        t.meth1();
+    }
+}
+
+output
+From interface method
+From default method
+----------------------------------------------------------------------------------------------------
+//leetcode 
+4. Median of Two Sorted Arrays
+ ----------------------------------------------------------
+34. Find First and Last Position of Element in Sorted Array
+
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        int first = meth1(nums, target);
+        int last = meth2(nums, target);
+        return new int[]{first, last};
+    }
+    public int meth1(int[] nums, int target)
+    {
+        int low = 0, high = nums.length - 1, ans = -1;
+        while (low <= high)
+        {
+            int mid = low + (high - low) / 2;
+            if (nums[mid] == target)
+            {
+                ans = mid;
+                high = mid - 1;
+            }
+            else if (nums[mid] < target)
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+        return ans;
+    }
+    public int meth2(int[] nums, int target)
+    {
+        int low = 0, high = nums.length - 1, ans = -1;
+        while (low <= high)
+        {
+            int mid = low + (high - low) / 2;
+            if (nums[mid] == target)
+            {
+                ans = mid;
+                low = mid + 1;
+            }
+            else if (nums[mid] < target)
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+        return ans;
+    }
+}
+
+54. Spiral Matrix
+class Solution {
+    public List<Integer> spiralOrder(int[][] matrix) {
+        List<Integer> ans = new ArrayList<>();
+        int m = matrix.length;
+        int n = matrix[0].length;
+        for (int r = 0; r < (Math.min(m, n) + 1) / 2; r++) {
+            for (int c = r; c < n - r; c++) {
+                ans.add(matrix[r][c]);
+            }
+            for (int c = r + 1; c < m - r; c++) {
+                ans.add(matrix[c][n - r - 1]);
+            }
+            if (m - r - 1 != r) {
+                for (int c = n - r - 2; c >= r; c--) {
+                    ans.add(matrix[m - r - 1][c]);
+                }
+            }
+            if (n - r - 1 != r) {
+                for (int c = m - r - 2; c > r; c--) {
+                    ans.add(matrix[c][r]);
+                }
+            }
+        }
+       return ans;
+    }
+}
+
+38.count and say 
+class Solution {
+    public String countAndSay(int n) {
+        String res = "1";
+        for (int i = 1; i < n; i++) {
+            StringBuilder sb = new StringBuilder();
+            int count = 1;
+            for (int j = 1; j < res.length(); j++) {
+                if (res.charAt(j) == res.charAt(j - 1)) {
+                    count++;
+                } else {
+                    sb.append(count).append(res.charAt(j - 1));
+                    count = 1;
+                }
+            }
+            sb.append(count).append(res.charAt(res.length() - 1));
+            res = sb.toString();
+        }
+        return res;
+    }
+}
+//leet code 4
+4. Median of Two Sorted Array
+
+class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+
+        if (nums1.length > nums2.length)
+            return findMedianSortedArrays(nums2, nums1);
+
+        int n = nums1.length;
+        int m = nums2.length;
+
+        int low = 0, high = n;
+
+        while (low <= high) {
+
+            int mid1 = (low + high) / 2;
+            int mid2 = (n + m + 1) / 2 - mid1;
+
+            int a = (mid1 == 0) ? Integer.MIN_VALUE : nums1[mid1 - 1];
+            int b = (mid2 == 0) ? Integer.MIN_VALUE : nums2[mid2 - 1];
+
+            int c = (mid1 == n) ? Integer.MAX_VALUE : nums1[mid1];
+            int d = (mid2 == m) ? Integer.MAX_VALUE : nums2[mid2];
+
+            if (a <= d && b <= c) {
+
+                if ((n + m) % 2 == 0)
+                    return (Math.max(a, b) + (double)Math.min(c, d)) / 2;
+
+                return Math.max(a, b);
+            }
+            else if (a > d)
+                high = mid1 - 1;
+            else
+                low = mid1 + 1;
+        }
+        return 0.0;
+    }
+}
+41. First Missing Positive
+
+class Solution {
+    public int firstMissingPositive(int[] nums) {
+        int n=nums.length;
+        for(int i=0;i<n;i++){
+            while(nums[i]>=1 && nums[i]<=n && nums[i]!=nums[nums[i]-1]){
+                int c=nums[i]-1;
+                int temp=nums[i];
+                nums[i]=nums[c];
+                nums[c]=temp;
+            }
+        }
+        for(int i=0;i<n;i++){
+            if(nums[i]!=i+1){
+                return i+1;
+            }
+        }
+        return n+1;
+    }
+}
+
+74. Search a 2D Matrix
+
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        int low=0,high=rows*cols-1;
+        while(low<=high)
+        {
+            int mid=low+(high-low)/2;//midpoint formula
+            int r=mid/cols,c=mid%cols;
+            if(matrix[r][c]==target) return true;
+            else if(matrix[r][c]<target) low=mid+1;
+            else high=mid-1;
+        }
+        return false;
+    }
+}
+
+121. Best Time to Buy and Sell Stock
+
+class Solution {
+    public int maxProfit(int[] prices) {
+        int minPrice=Integer.MAX_VALUE;
+        int maxProfit=0;
+
+        for(int i=0;i<prices.length;i++)
+        {
+            if(prices[i]<minPrice) minPrice=prices[i];
+            int profit=prices[i]-minPrice;
+            if(profit>maxProfit) maxProfit=profit;
+        }
+        return maxProfit;
+    }
+} 
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
